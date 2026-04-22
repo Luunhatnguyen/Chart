@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenReal — 5 Elevated Chart Styles</title>
+<script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,300;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: linear-gradient(135deg, #f0ebe0 0%, #e8dcd0 50%, #f2e8db 100%);
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+/* ════════════════════════════════════════════════════════════════ */
+/* LABEL & UTILITIES */
+/* ════════════════════════════════════════════════════════════════ */
+
+.stag {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #888;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 14px;
+  padding-left: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideInLeft 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.stag::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.leg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 8px 12px;
+  border-radius: 8px;
+  position: relative;
+}
+
+.leg:hover {
+  background: rgba(0, 0, 0, 0.03);
+  transform: translateY(-2px);
+}
+
+.leg.off {
+  opacity: 0.3;
+}
+
+.leg.off:hover {
+  background: none;
+  transform: none;
+}
+
+.src {
+  font-size: 10px;
+  color: #999;
+  font-family: 'JetBrains Mono', monospace;
+  font-style: italic;
+}
+
+/* ════════════════════════════════════════════════════════════════ */
+/* CARD 1: SLATE + ROSE (White Base) */
+/* ════════════════════════════════════════════════════════════════ */
+
+.c1 {
+  background: linear-gradient(to bottom, #ffffff 0%, #fafbfc 50%, #f8fafc 100%);
+  border-radius: 16px;
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    0 4px 16px rgba(0, 0, 0, 0.08),
+    0 20px 48px rgba(91, 141, 184, 0.12);
+  overflow: hidden;
+  border: 1px solid rgba(91, 141, 184, 0.1);
+  animation: cardSlideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes cardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.c1-top {
+  padding: 28px 32px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  position: relative;
+}
+
+.c1-top::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, #5b8db8, #c47b6a, transparent);
+  border-radius: 2px;
+}
+
+.c1-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e293b;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.c1-sub {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+
+.c1-date {
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #5b8db8, #4a7aa3);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  box-shadow: 0 4px 12px rgba(91, 141, 184, 0.25);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.c1-bottom {
+  padding: 16px 32px 20px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid rgba(91, 141, 184, 0.1);
+  gap: 16px;
+}
+
+.c1-legend {
+  display: flex;
+  gap: 24px;
+  flex: 1;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.c1-chart-wrapper {
+  height: 270px;
+  position: relative;
+  padding: 20px 32px;
+  background: radial-gradient(ellipse at top right, rgba(91, 141, 184, 0.03), transparent);
+}
+
+/* ════════════════════════════════════════════════════════════════ */
+/* CARD 2: STEEL BLUE (Dark Top Bar) */
+/* ════════════════════════════════════════════════════════════════ */
+
+.c2 {
+  background: linear-gradient(to bottom, #f7f9fc 0%, #fafbfd 100%);
+  border-radius: 16px;
+  border: 1px solid #dde4ee;
+  overflow: hidden;
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(78, 127, 168, 0.12);
+  animation: cardSlideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+}
+
+.c2-topbar {
+  background: linear-gradient(135deg, #1c2b3a 0%, #243649 100%);
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  border-bottom: 2px solid rgba(78, 127, 168, 0.2);
+}
+
+.c2-topbar::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, rgba(78, 127, 168, 0.3), transparent);
+}
+
+.c2-bar-brand {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  text-transform: uppercase;
+}
+
+.c2-bar-brand .o {
+  color: #64b5f6;
+  font-weight: 900;
+}
+
+.c2-bar-sep {
+  width: 2px;
+  height: 18px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+  margin: 0 4px;
+  border-radius: 1px;
+}
+
+.c2-bar-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: #a8c4e8;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.3px;
+}
+
+.c2-bar-date {
+  margin-left: auto;
+  font-size: 10px;
+  color: #5a7a98;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 4px 11px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  border: 1px solid rgba(100, 181, 246, 0.15);
+  font-weight: 600;
+}
+
+.c2-legend-top {
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+  padding: 16px 28px 0;
+  flex-wrap: wrap;
+}
+
+.c2-chart-wrapper {
+  height: 260px;
+  padding: 12px 28px;
+  background: linear-gradient(135deg, rgba(74, 127, 168, 0.02), transparent);
+}
+
+.c2-footer {
+  padding: 12px 28px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(221, 228, 238, 0.6);
+  background: linear-gradient(to bottom, transparent, rgba(74, 127, 168, 0.02));
+}
+
+.c2-footer-brand {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: #6b8dc4;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.c2-footer-brand .o {
+  color: #64b5f6;
+}
+
+/* ════════════════════════════════════════════════════════════════ */
+/* CARD 3: SAGE + TERRACOTTA (Dark Head) */
+/* ════════════════════════════════════════════════════════════════ */
+
+.c3 {
+  overflow: hidden;
+  box-shadow: 
+    0 2px 14px rgba(0, 0, 0, 0.08),
+    0 12px 32px rgba(127, 170, 140, 0.12);
+  border-radius: 16px;
+  animation: cardSlideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+.c3-head {
+  background: linear-gradient(135deg, #2d3a2e 0%, #354438 100%);
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: start;
+  position: relative;
+  border-bottom: 2px solid rgba(127, 170, 140, 0.15);
+}
+
+.c3-head::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, rgba(127, 170, 140, 0.2), transparent);
+}
+
+.c3-hl-eyebrow {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #7faa8c;
+  margin-bottom: 8px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.c3-hl-title {
+  font-family: 'Source Serif 4', serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #e8f0e8;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.c3-hr {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.c3-date {
+  font-size: 10px;
+  font-weight: 700;
+  color: #e8f0e8;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  border: 1px solid rgba(127, 170, 140, 0.25);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.c3-leg-table {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 185px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(4px);
+}
+
+.c3-leg-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.c3-leg-row:last-child {
+  border-bottom: none;
+}
+
+.c3-leg-row:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(4px);
+}
+
+.c3-leg-row.off {
+  opacity: 0.3;
+}
+
+.c3-leg-axis {
+  font-size: 9px;
+  color: #7faa8c;
+  font-family: 'JetBrains Mono', monospace;
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.c3-body {
+  background: linear-gradient(to bottom, #f9f6f0, #fbf8f2);
+  padding: 20px 32px;
+}
+
+.c3-chart-wrapper {
+  height: 265px;
+  position: relative;
+}
+
+.c3-footer {
+  background: linear-gradient(to bottom, #f9f6f0, #f5f1e6);
+  padding: 12px 32px 16px;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid rgba(232, 224, 212, 0.5);
+}
+
+/* ════════════════════════════════════════════════════════════════ */
+/* CARD 4: DARK SLATE (Dark Theme) */
+/* ════════════════════════════════════════════════════════════════ */
+
+.c4 {
+  background: linear-gradient(135deg, #0d1b2a 0%, #111f32 50%, #0a1621 100%);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(26, 47, 69, 0.5);
+  box-shadow: 
+    0 2px 14px rgba(0, 0, 0, 0.25),
+    0 20px 48px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  animation: cardSlideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
+
+.c4-topbar {
+  background: linear-gradient(to right, #111f30, #0d1b2a);
+  padding: 14px 26px;
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid rgba(26, 47, 69, 0.6);
+  gap: 12px;
+  position: relative;
+}
+
+.c4-topbar::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, rgba(122, 172, 191, 0.2), transparent);
+}
+
+.c4-bar-l {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.c4-bar-title {
+  font-size: 10px;
+  font-weight: 800;
+  color: #e8f0f8;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.c4-bar-date {
+  font-size: 9.5px;
+  color: #5a7a98;
+  background: rgba(13, 27, 42, 0.8);
+  padding: 3px 10px;
+  border-radius: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  border: 1px solid rgba(26, 47, 69, 0.5);
+  font-weight: 700;
+}
+
+.c4-bar-r {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.c4-stats {
+  display: flex;
+  gap: 0;
+  padding: 16px 26px 0;
+  border-bottom: 1px solid rgba(26, 47, 69, 0.4);
+  background: linear-gradient(to bottom, rgba(26, 47, 69, 0.2), transparent);
+}
+
+.c4-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 24px;
+  border-right: 1px solid rgba(26, 47, 69, 0.4);
+  flex: 1;
+}
+
+.c4-stat:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.c4-stat-lbl {
+  font-size: 8px;
+  color: #5a7a98;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.c4-stat-val {
+  font-size: 16px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.c4-chart-wrapper {
+  height: 260px;
+  padding: 16px 26px;
+  position: relative;
+}
+
+.c4-footer {
+  padding: 12px 26px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(26, 47, 69, 0.4);
+  background: linear-gradient(to bottom, rgba(26, 47, 69, 0.1), transparent);
+}
+
+.logo-stamp {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(26, 47, 69, 0.8);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.logo-stamp .o {
+  color: #4db6ac;
+}
+
+.logo-stamp .r {
+  color: #7aacbf;
+}
+
+/* ════════════════════════════════════════════════════════════════ */
+/* CARD 5: WARM CREAM (Warm Background) */
+/* ════════════════════════════════════════════════════════════════ */
+
+.c5 {
+  background: linear-gradient(135deg, #faf5eb 0%, #f8f2e6 50%, #faf7f0 100%);
+  overflow: hidden;
+  box-shadow: 
+    0 1px 8px rgba(0, 0, 0, 0.06),
+    0 12px 32px rgba(139, 94, 60, 0.1);
+  border-radius: 16px;
+  border: 1px solid rgba(212, 165, 116, 0.15);
+  animation: cardSlideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;
+}
+
+.c5-head {
+  padding: 28px 36px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  border-bottom: 2px solid rgba(212, 165, 116, 0.15);
+  position: relative;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), transparent);
+}
+
+.c5-head::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, rgba(212, 165, 116, 0.2), transparent);
+}
+
+.c5-titlecol {
+  padding-right: 20px;
+}
+
+.c5-eyebrow {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #8b6f47;
+  margin-bottom: 8px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.c5-title {
+  font-family: 'Source Serif 4', serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #3a2c1a;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.c5-datebadge {
+  font-size: 9.5px;
+  color: #8b6f47;
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 8px;
+  background: rgba(139, 94, 60, 0.08);
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid rgba(139, 94, 60, 0.2);
+  border-radius: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.c5-leg-box {
+  border: 1px solid rgba(139, 94, 60, 0.2);
+  background: rgba(255, 255, 255, 0.7);
+  min-width: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 16px rgba(139, 94, 60, 0.08);
+  backdrop-filter: blur(4px);
+}
+
+.c5-leg-head {
+  background: linear-gradient(to right, #6b5a3e, #7a6a4d);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(139, 94, 60, 0.15);
+}
+
+.c5-leg-head-txt {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #e8dfc8;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.c5-leg-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+  font-size: 10.5px;
+  border-bottom: 1px solid rgba(212, 165, 116, 0.1);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.c5-leg-item:last-child {
+  border-bottom: none;
+}
+
+.c5-leg-item:hover {
+  background: rgba(139, 94, 60, 0.06);
+  transform: translateX(4px);
+}
+
+.c5-leg-item.off {
+  opacity: 0.3;
+}
+
+.c5-leg-axis {
+  font-size: 9px;
+  color: #a68560;
+  font-family: 'JetBrains Mono', monospace;
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.c5-chart-wrapper {
+  height: 270px;
+  padding: 20px 36px;
+  position: relative;
+}
+
+.c5-footer {
+  padding: 16px 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid rgba(212, 165, 116, 0.15);
+  background: linear-gradient(to bottom, transparent, rgba(139, 94, 60, 0.03));
+}
+
+.logo-editorial {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-ed-box {
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #6b5a3e, #8b6f47);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(139, 94, 60, 0.15);
+  font-weight: 900;
+}
+
+.logo-ed-box span {
+  color: #e8dfc8;
+  font-size: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: -0.5px;
+}
+
+.logo-ed-text {
+  font-family: 'Source Serif 4', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #3a2c1a;
+}
+
+.logo-ed-text .o {
+  color: #8b5e3c;
+}
+
+.logo-ed-text .r {
+  color: #3a2c1a;
+}
+
+/* ════════════════════════════════════════════════════════════════ */
+/* WATERMARK STYLES */
+/* ════════════════════════════════════════════════════════════════ */
+
+/* Chart 1: Diagonal outline text */
+.watermark-c1 {
+  position: absolute;
+  bottom: 20px;
+  right: 30px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 56px;
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(91, 141, 184, 0.08);
+  letter-spacing: -2px;
+  pointer-events: none;
+  transform: rotate(-15deg);
+  z-index: 1;
+}
+
+/* Chart 2: Glowing badge */
+.watermark-c2 {
+  position: absolute;
+  bottom: 20px;
+  right: 24px;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle at 30% 30%, rgba(78, 127, 168, 0.15), transparent);
+  border-radius: 50%;
+  border: 2px solid rgba(78, 127, 168, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 900;
+  color: rgba(78, 127, 168, 0.12);
+  font-family: 'JetBrains Mono', monospace;
+  box-shadow: inset 0 0 20px rgba(78, 127, 168, 0.1);
+  pointer-events: none;
+}
+
+/* Chart 3: Large faded serif monogram */
+.watermark-c3 {
+  position: absolute;
+  bottom: 24px;
+  right: 32px;
+  font-family: 'Source Serif 4', serif;
+  font-size: 80px;
+  font-weight: 900;
+  color: rgba(127, 170, 140, 0.08);
+  letter-spacing: -3px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Chart 4: Two-line monospace stack */
+.watermark-c4 {
+  position: absolute;
+  bottom: 20px;
+  right: 26px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(122, 172, 191, 0.1);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: right;
+  line-height: 1.2;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Chart 5: Italic serif text with glow */
+.watermark-c5 {
+  position: absolute;
+  bottom: 26px;
+  right: 36px;
+  font-family: 'Source Serif 4', serif;
+  font-size: 42px;
+  font-weight: 900;
+  color: rgba(139, 94, 60, 0.09);
+  font-style: italic;
+  letter-spacing: -1px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ════════════════════════════════════════════════════════════════ */
+/* RESPONSIVE & MEDIA QUERIES */
+/* ════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  body {
+    padding: 32px 16px;
+    gap: 36px;
+  }
+
+  .c1-top, .c2-topbar, .c3-head, .c4-topbar, .c5-head {
+    flex-direction: column;
+  }
+
+  .c4-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .watermark-c1 { font-size: 40px; }
+  .watermark-c3 { font-size: 60px; }
+  .watermark-c5 { font-size: 32px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CHART 1: SLATE + ROSE -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div>
+  <div class="stag">01/05 · Slate + Rose · Diagonal Outline Watermark</div>
+  <div class="c1">
+    <div class="c1-top">
+      <div>
+        <div class="c1-title">BIỂU ĐỒ GIÁ &amp; NGUỒN CUNG THEO THỜI GIAN</div>
+        <div class="c1-sub">Giá trung bình (triệu/m²) · Số lượng bài đăng</div>
+      </div>
+      <div class="c1-date">10/2025 – 03/2026</div>
+    </div>
+    <div class="c1-chart-wrapper">
+      <div id="c1" style="width:100%;height:100%"></div>
+      <div class="watermark-c1">OR</div>
+    </div>
+    <div class="c1-bottom">
+      <div style="min-width:80px"></div>
+      <div class="c1-legend">
+        <div class="leg" id="l1a" onclick="tog(0,0,this)">
+          <svg width="26" height="3"><line x1="0" y1="1.5" x2="26" y2="1.5" stroke="#5b8db8" stroke-width="2.5"/></svg>
+          <div style="width:7px;height:7px;border-radius:50%;background:#5b8db8;flex-shrink:0"></div>
+          <span style="font-size:11.5px;font-weight:600;color:#5b8db8">Giá trung bình (triệu/m²)</span>
+        </div>
+        <div class="leg" id="l1b" onclick="tog(0,1,this)">
+          <svg width="26" height="3"><line x1="0" y1="1.5" x2="26" y2="1.5" stroke="#c47b6a" stroke-width="2" stroke-dasharray="7,4"/></svg>
+          <div style="width:7px;height:7px;background:#c47b6a;transform:rotate(45deg);flex-shrink:0"></div>
+          <span style="font-size:11.5px;font-weight:600;color:#c47b6a">Số lượng bài đăng</span>
+        </div>
+      </div>
+      <span class="src" style="min-width:80px;text-align:right">OpenReal · DLTT</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CHART 2: STEEL BLUE -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div>
+  <div class="stag">02/05 · Steel Blue · Glowing Badge Watermark</div>
+  <div class="c2">
+    <div class="c2-topbar">
+      <span class="c2-bar-brand"><span class="o">Open</span>Real</span>
+      <div class="c2-bar-sep"></div>
+      <span class="c2-bar-title">Biểu đồ Giá &amp; Nguồn cung theo thời gian</span>
+      <span class="c2-bar-date">10/2025 – 03/2026</span>
+    </div>
+    <div class="c2-legend-top">
+      <div class="leg" id="l2a" onclick="tog(1,0,this)">
+        <svg width="26" height="3"><line x1="0" y1="1.5" x2="26" y2="1.5" stroke="#4e7fa8" stroke-width="2.5"/></svg>
+        <svg width="9" height="9" style="flex-shrink:0"><rect x="0" y="0" width="6.4" height="6.4" fill="#4e7fa8" transform="rotate(45 4.5 4.5)"/></svg>
+        <span style="font-size:11px;font-weight:600;color:#4e7fa8">Giá trung bình (triệu/m²)</span>
+      </div>
+      <div class="leg" id="l2b" onclick="tog(1,1,this)">
+        <svg width="26" height="3"><line x1="0" y1="1.5" x2="26" y2="1.5" stroke="#5ba88a" stroke-width="2" stroke-dasharray="2,5"/></svg>
+        <svg width="9" height="9" style="flex-shrink:0"><rect x="0" y="0" width="6.4" height="6.4" fill="#5ba88a" transform="rotate(45 4.5 4.5)"/></svg>
+        <span style="font-size:11px;font-weight:600;color:#5ba88a">Số lượng bài đăng</span>
+      </div>
+    </div>
+    <div class="c2-chart-wrapper">
+      <div id="c2" style="width:100%;height:100%"></div>
+      <div class="watermark-c2">OR</div>
+    </div>
+    <div class="c2-footer">
+      <span class="src">OpenReal · Dữ liệu thị trường</span>
+      <span class="c2-footer-brand"><span class="o">Open</span>Real</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CHART 3: SAGE + TERRACOTTA -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div>
+  <div class="stag">03/05 · Sage + Terracotta · Serif Monogram Watermark</div>
+  <div class="c3">
+    <div class="c3-head">
+      <div>
+        <div class="c3-hl-eyebrow">OpenReal · Biểu đồ thị trường</div>
+        <div class="c3-hl-title">Giá &amp; Nguồn cung<br>theo thời gian</div>
+      </div>
+      <div class="c3-hr">
+        <div class="c3-date">10/2025 – 03/2026</div>
+        <div class="c3-leg-table">
+          <div class="leg c3-leg-row" id="l3a" onclick="tog(2,0,this)">
+            <svg width="22" height="3"><line x1="0" y1="1.5" x2="22" y2="1.5" stroke="#7faa8c" stroke-width="2.5"/></svg>
+            <span style="color:#a8c4a8;font-size:10.5px;font-weight:500">Giá trung bình</span>
+            <span class="c3-leg-axis">tr/m²</span>
+          </div>
+          <div class="leg c3-leg-row" id="l3b" onclick="tog(2,1,this)">
+            <svg width="22" height="3"><line x1="0" y1="1.5" x2="22" y2="1.5" stroke="#c47b6a" stroke-width="2" stroke-dasharray="7,4"/></svg>
+            <span style="color:#a8c4a8;font-size:10.5px;font-weight:500">Số lượng bài đăng</span>
+            <span class="c3-leg-axis">bài</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="c3-body">
+      <div class="c3-chart-wrapper">
+        <div id="c3" style="width:100%;height:100%"></div>
+        <div class="watermark-c3">OR</div>
+      </div>
+    </div>
+    <div class="c3-footer">
+      <span class="src">OpenReal · Dữ liệu thị trường</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CHART 4: DARK SLATE -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div>
+  <div class="stag">04/05 · Dark Slate · Monospace Stack Watermark</div>
+  <div class="c4">
+    <div class="c4-topbar">
+      <div class="c4-bar-l">
+        <span class="c4-bar-title">Giá &amp; Nguồn cung · OpenReal</span>
+        <span class="c4-bar-date">10/2025 → 03/2026</span>
+      </div>
+      <div class="c4-bar-r">
+        <div class="leg" id="l4a" onclick="tog(3,0,this)">
+          <svg width="20" height="2"><line x1="0" y1="1" x2="20" y2="1" stroke="#7aacbf" stroke-width="1.5"/></svg>
+          <div style="width:5px;height:5px;border-radius:50%;background:#7aacbf;flex-shrink:0"></div>
+          <span style="color:#4a6580;font-size:10px;font-family:'JetBrains Mono',monospace">Giá TB</span>
+        </div>
+        <div class="leg" id="l4b" onclick="tog(3,1,this)">
+          <svg width="20" height="2"><line x1="0" y1="1" x2="20" y2="1" stroke="#d4a26a" stroke-width="1.5" stroke-dasharray="5,3"/></svg>
+          <div style="width:5px;height:5px;border-radius:50%;background:#d4a26a;flex-shrink:0"></div>
+          <span style="color:#4a6580;font-size:10px;font-family:'JetBrains Mono',monospace">Số bài</span>
+        </div>
+      </div>
+    </div>
+    <div class="c4-stats">
+      <div class="c4-stat"><span class="c4-stat-lbl">Giá cao nhất</span><span class="c4-stat-val" style="color:#7aacbf">490 tr</span></div>
+      <div class="c4-stat"><span class="c4-stat-lbl">Giá thấp nhất</span><span class="c4-stat-val" style="color:#4a6580">365 tr</span></div>
+      <div class="c4-stat"><span class="c4-stat-lbl">Bài đăng max</span><span class="c4-stat-val" style="color:#d4a26a">9</span></div>
+      <div class="c4-stat"><span class="c4-stat-lbl">Thời gian</span><span class="c4-stat-val" style="color:#2d4a62;font-size:13px">6 tháng</span></div>
+    </div>
+    <div class="c4-chart-wrapper">
+      <div id="c4" style="width:100%;height:100%"></div>
+      <div class="watermark-c4">OPEN<br>REAL</div>
+    </div>
+    <div class="c4-footer">
+      <span class="src" style="color:#1a2f45">© OpenReal · Dữ liệu thị trường</span>
+      <span class="logo-stamp">[ <span class="o">OPEN</span><span class="r">REAL</span> ]</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CHART 5: WARM CREAM -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div>
+  <div class="stag">05/05 · Warm Cream · Italic Serif Watermark</div>
+  <div class="c5">
+    <div class="c5-head">
+      <div class="c5-titlecol">
+        <div class="c5-eyebrow">Phân tích giá thị trường · Dữ liệu BĐS</div>
+        <div class="c5-title">BIỂU ĐỒ GIÁ &amp; NGUỒN CUNG<br>THEO THỜI GIAN</div>
+        <div class="c5-datebadge">10/2025 - 03/2026</div>
+      </div>
+      <div class="c5-leg-box">
+        <div class="c5-leg-head">
+          <div class="logo-ed-box"><span>OR</span></div>
+          <span class="c5-leg-head-txt">Chú thích</span>
+        </div>
+        <div class="leg c5-leg-item" id="l5a" onclick="tog(4,0,this)">
+          <svg width="24" height="3"><line x1="0" y1="1.5" x2="24" y2="1.5" stroke="#8b5e3c" stroke-width="2.5"/></svg>
+          <div style="width:6px;height:6px;border-radius:50%;background:#8b5e3c;flex-shrink:0"></div>
+          <span style="color:#4a3420;font-weight:500;font-size:10.5px">Giá trung bình</span>
+          <span class="c5-leg-axis">triệu/m²</span>
+        </div>
+        <div class="leg c5-leg-item" id="l5b" onclick="tog(4,1,this)">
+          <svg width="24" height="3"><line x1="0" y1="1.5" x2="24" y2="1.5" stroke="#7a9e6a" stroke-width="2" stroke-dasharray="7,4"/></svg>
+          <div style="width:6px;height:6px;background:#7a9e6a;transform:rotate(45deg);flex-shrink:0"></div>
+          <span style="color:#4a3420;font-weight:500;font-size:10.5px">Số lượng bài đăng</span>
+          <span class="c5-leg-axis">bài</span>
+        </div>
+      </div>
+    </div>
+    <div class="c5-chart-wrapper">
+      <div id="c5" style="width:100%;height:100%"></div>
+      <div class="watermark-c5">openreal</div>
+    </div>
+    <div class="c5-footer">
+      <span class="src">Nguồn:</span>
+      <div class="logo-editorial">
+        <div class="logo-ed-box"><span>OR</span></div>
+        <div class="logo-ed-text"><span class="o">Open</span><span class="r">Real</span></div>
+      </div>
+      <span class="src">· Dữ liệu thị trường BĐS</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA=[
+  {category:'2025-10',avg_price:408e6,count_listing:2},
+  {category:'2025-11',avg_price:380e6,count_listing:4},
+  {category:'2025-12',avg_price:490e6,count_listing:9},
+  {category:'2026-01',avg_price:415e6,count_listing:8},
+  {category:'2026-02',avg_price:395e6,count_listing:6},
+  {category:'2026-03',avg_price:365e6,count_listing:1},
+];
+const T=1e6;
+const fP=v=>(v/T).toLocaleString('vi-VN',{maximumFractionDigits:0});
+const allS=[[],[],[],[],[]];
+
+function tog(ci,si,el){
+  const s=allS[ci][si];if(!s)return;
+  el.classList.toggle('off');
+  el.classList.contains('off')?s.hide():s.show();
+}
+function mkBg(root,fill,border){
+  const b=am5.RoundedRectangle.new(root,{fill:am5.color(fill),fillOpacity:1,strokeOpacity:border?1:0,stroke:border?am5.color(border):undefined,strokeWidth:1.5,cornerRadiusBL:8,cornerRadiusBR:8,cornerRadiusTL:8,cornerRadiusTR:8,shadowColor:am5.color(0),shadowBlur:12,shadowOffsetY:3,shadowOpacity:.07});
+  b.adapters.add('fill',()=>am5.color(fill));return b;
+}
+function mkTT(root,bg,tc,bc){
+  const tt=am5.Tooltip.new(root,{pointerOrientation:'horizontal',labelText:'',paddingTop:9,paddingBottom:9,paddingLeft:13,paddingRight:13,background:mkBg(root,bg,bc)});
+  tt.label.setAll({fontSize:12,lineHeight:1.65,fill:am5.color(tc),fontFamily:'Inter,sans-serif'});
+  tt.label.adapters.add('fill',()=>am5.color(tc));return tt;
+}
+function mkHalo(root,c,bg){
+  return()=>{const co=am5.Container.new(root,{});co.children.push(am5.Circle.new(root,{radius:10,fill:am5.color(c),fillOpacity:.12,strokeOpacity:0}));co.children.push(am5.Circle.new(root,{radius:5,fill:am5.color(c),strokeOpacity:0}));co.children.push(am5.Circle.new(root,{radius:2,fill:am5.color(bg),strokeOpacity:0}));return am5.Bullet.new(root,{sprite:co});};
+}
+function mkDiamond(root,c){
+  return()=>{const co=am5.Container.new(root,{centerX:am5.p50,centerY:am5.p50});co.children.push(am5.Circle.new(root,{radius:10,fill:am5.color(c),fillOpacity:.1,strokeOpacity:0}));co.children.push(am5.Rectangle.new(root,{width:9,height:9,rotation:45,centerX:am5.p50,centerY:am5.p50,fill:am5.color(c),stroke:am5.color(0xffffff),strokeWidth:2}));return am5.Bullet.new(root,{sprite:co});};
+}
+
+function addWatermarkDiag(root,plotContainer,text,color,opacity,fontSize=36){
+  plotContainer.children.push(am5.Label.new(root,{text,fontSize,fontWeight:'800',fontFamily:'DM Sans,sans-serif',fill:am5.color(color),fillOpacity:opacity,rotation:-22,centerX:am5.p50,centerY:am5.p50,x:am5.p50,y:am5.p50,layer:0,interactive:false,}));
+}
+
+function addWatermarkCornerPill(root,plotContainer,color,textColor){
+  const wrap=plotContainer.children.push(am5.Container.new(root,{layout:root.horizontalLayout,x:am5.p100,y:am5.p100,centerX:am5.p100,centerY:am5.p100,dx:-10,dy:-10,paddingLeft:7,paddingRight:9,paddingTop:5,paddingBottom:5,layer:40,background:am5.RoundedRectangle.new(root,{fill:am5.color(0xffffff),fillOpacity:.9,stroke:am5.color(color),strokeOpacity:.25,strokeWidth:1,cornerRadiusBL:6,cornerRadiusBR:6,cornerRadiusTL:6,cornerRadiusTR:6,}),}));
+  const spark=wrap.children.push(am5.Container.new(root,{width:20,height:18,marginRight:6,layout:root.horizontalLayout,verticalAlign:'bottom'}));
+  [[4,color,1],[10,color,.6],[7,color,1]].forEach(([h,c,op],i)=>{spark.children.push(am5.RoundedRectangle.new(root,{width:4.5,height:h,fill:am5.color(c),fillOpacity:op,strokeOpacity:0,marginRight:i<2?2:0,cornerRadiusTL:2,cornerRadiusTR:2,cornerRadiusBL:1,cornerRadiusBR:1,}));});
+  wrap.children.push(am5.Label.new(root,{text:'OpenReal',fontSize:11,fontWeight:'700',fontFamily:'DM Sans,sans-serif',fill:am5.color(textColor),centerY:am5.p50,interactive:false,}));
+}
+
+function addWatermarkMonogram(root,plotContainer,text,color,opacity){
+  plotContainer.children.push(am5.Label.new(root,{text,fontSize:72,fontWeight:'800',fontFamily:'Source Serif 4,serif',fill:am5.color(color),fillOpacity:opacity,x:am5.p100,y:am5.p100,centerX:am5.p100,centerY:am5.p100,dx:-16,dy:-12,layer:0,interactive:false,letterSpacing:-4,}));
+}
+
+function addWatermarkStack(root,plotContainer,line1,line2,color,opacity){
+  const wrap=plotContainer.children.push(am5.Container.new(root,{layout:root.verticalLayout,x:10,y:am5.p100,centerY:am5.p100,dy:-10,layer:0,interactive:false,}));
+  [line1,line2].forEach((t,i)=>{wrap.children.push(am5.Label.new(root,{text:t,fontSize:i===0?13:9,fontWeight:'600',fontFamily:'JetBrains Mono,monospace',fill:am5.color(color),fillOpacity:opacity-(i*.015),interactive:false,letterSpacing:i===0?-.5:1.2,}));});
+}
+
+function addWatermarkItalic(root,plotContainer,text,color,opacity){
+  plotContainer.children.push(am5.Label.new(root,{text,fontSize:20,fontWeight:'600',fontFamily:'Source Serif 4,serif',fill:am5.color(color),fillOpacity:opacity,fontStyle:'italic',centerX:am5.p50,x:am5.p50,y:am5.p100,centerY:am5.p100,dy:-14,layer:0,interactive:false,letterSpacing:1,}));
+}
+
+function xAx(root,chart,fmtFn,rot=0,gc=0xf1f5f9,gDash=null){
+  const xR=am5xy.AxisRendererX.new(root,{minGridDistance:70});
+  const g={stroke:am5.color(gc),strokeOpacity:1,strokeWidth:1};if(gDash)g.strokeDasharray=gDash;
+  xR.grid.template.setAll(g);
+  xR.labels.template.setAll({fontSize:10.5,fontWeight:'500',fill:am5.color(0x888),paddingTop:7,rotation:rot,centerX:rot?am5.p0:am5.p50,centerY:rot?am5.p50:am5.p0,fontFamily:'JetBrains Mono,monospace'});
+  xR.labels.template.adapters.add('text',t=>{if(!t||typeof t!=='string')return t;const m=t.match(/^(\d{4})-(\d{2})$/);return m?fmtFn(m[1],m[2]):t;});
+  return chart.xAxes.push(am5xy.CategoryAxis.new(root,{categoryField:'category',renderer:xR}));
+}
+function yPair(root,chart,c1,c2,gc=0xf1f5f9,gDash=null){
+  const yR1=am5xy.AxisRendererY.new(root,{});
+  const g={strokeOpacity:1,strokeWidth:1,stroke:am5.color(gc)};if(gDash)g.strokeDasharray=gDash;
+  yR1.grid.template.setAll(g);
+  yR1.labels.template.setAll({fontSize:10,fontWeight:'600',fill:am5.color(c1),paddingRight:4,fontFamily:'JetBrains Mono,monospace'});
+  yR1.labels.template.adapters.add('text',(_,t)=>{const v=t.dataItem?.get('value');return v==null?_:fP(v)});
+  const yL=chart.yAxes.push(am5xy.ValueAxis.new(root,{renderer:yR1,min:0,extraMax:.2}));
+  const yR2=am5xy.AxisRendererY.new(root,{opposite:true});
+  yR2.grid.template.setAll({strokeOpacity:0});
+  yR2.labels.template.setAll({fontSize:10,fontWeight:'600',fill:am5.color(c2),paddingLeft:4,fontFamily:'JetBrains Mono,monospace'});
+  const yRt=chart.yAxes.push(am5xy.ValueAxis.new(root,{renderer:yR2,min:0,extraMax:.4}));
+  return[yL,yRt];
+}
+
+;(function(){
+  const root=am5.Root.new('c1');if(root._logo)root._logo.dispose();
+  root.setThemes([am5themes_Animated.new(root)]);
+  const chart=root.container.children.push(am5xy.XYChart.new(root,{panX:false,panY:false,wheelX:'none',wheelY:'none',paddingBottom:4,paddingTop:8,paddingLeft:4,paddingRight:4}));
+  chart.plotContainer.set('background',am5.RoundedRectangle.new(root,{fill:am5.color(0xf8fafc),stroke:am5.color(0xe8edf4),strokeOpacity:1,strokeWidth:1,cornerRadiusBL:8,cornerRadiusBR:8,cornerRadiusTL:8,cornerRadiusTR:8}));
+  const cur=chart.set('cursor',am5xy.XYCursor.new(root,{behavior:'none'}));
+  cur.lineX.setAll({stroke:am5.color(0x5b8db8),strokeWidth:1,strokeDasharray:[3,4],strokeOpacity:.2});cur.lineY.setAll({visible:false});
+  const xA=xAx(root,chart,(y,m)=>`[#aab8c8 fontSize:10px]${y}[/][#334155 fontWeight:700] ${m}[/]`);
+  const[yL,yRt]=yPair(root,chart,0x5b8db8,0xc47b6a);
+  const sa=[];
+  [{c:0x5b8db8,ch:'#5b8db8',f:'avg_price',da:null,y:yL,lbl:'Giá trung bình'},{c:0xc47b6a,ch:'#c47b6a',f:'count_listing',da:[7,4],y:yRt,lbl:'Số lượng bài đăng'}].forEach(({c,ch,f,da,y,lbl})=>{
+    const tt=mkTT(root,0xffffff,0x1e293b,c);
+    tt.label.adapters.add('text',(_,t)=>{const dc=t.dataItem?.dataContext;if(!dc)return _;const val=f==='avg_price'?`${fP(dc[f])} tr/m²`:String(dc[f]);return `[#94a3b8 fontSize:10px]${dc.category}[/]\n[${ch} fontWeight:700]${lbl}[/]   [#1e293b fontWeight:600]${val}[/]`;});
+    const s=chart.series.push(am5xy.SmoothedXLineSeries.new(root,{xAxis:xA,yAxis:y,valueYField:f,categoryXField:'category',tension:.72,stroke:am5.color(c),fill:am5.color(c),tooltip:tt}));
+    s.strokes.template.setAll({strokeWidth:2.2,...(da?{strokeDasharray:da}:{})});s.fills.template.setAll({visible:false});
+    s.bullets.push(mkHalo(root,c,0xf8fafc));sa.push(s);
+  });
+  xA.data.setAll(DATA);sa.forEach((s,i)=>{s.data.setAll(DATA);s.appear(800+i*200,50);});
+  allS[0]=sa;chart.appear(700,80);
+})();
+
+;(function(){
+  const root=am5.Root.new('c2');if(root._logo)root._logo.dispose();
+  root.setThemes([am5themes_Animated.new(root)]);
+  const chart=root.container.children.push(am5xy.XYChart.new(root,{panX:false,panY:false,wheelX:'none',wheelY:'none',paddingBottom:4,paddingTop:8,paddingLeft:4,paddingRight:4}));
+  chart.plotContainer.set('background',am5.RoundedRectangle.new(root,{fill:am5.color(0xfafbfd),stroke:am5.color(0xd8e2ee),strokeOpacity:1,strokeWidth:1,cornerRadius:2}));
+  const cur=chart.set('cursor',am5xy.XYCursor.new(root,{behavior:'none'}));
+  cur.lineX.setAll({stroke:am5.color(0x4e7fa8),strokeWidth:1,strokeOpacity:.2});cur.lineY.setAll({visible:false});
+  const xA=xAx(root,chart,(y,m)=>`${m}/${y}`,0,0xdde8f0);
+  const[yL,yRt]=yPair(root,chart,0x4e7fa8,0x5ba88a,0xdde8f0);
+  const sa=[];
+  [{c:0x4e7fa8,ch:'#4e7fa8',f:'avg_price',da:null,y:yL,fo:.25,lbl:'Giá trung bình'},{c:0x5ba88a,ch:'#5ba88a',f:'count_listing',da:[2,5],y:yRt,fo:.18,lbl:'Số lượng bài đăng'}].forEach(({c,ch,f,da,y,fo,lbl})=>{
+    const tt=mkTT(root,0xffffff,0x1e293b,c);
+    tt.label.adapters.add('text',(_,t)=>{const dc=t.dataItem?.dataContext;if(!dc)return _;const val=f==='avg_price'?`${fP(dc[f])} tr/m²`:String(dc[f]);return `[#8090a8 fontSize:10px]${dc.category}[/]\n[${ch} fontWeight:700]${lbl}[/]   [#1e293b fontWeight:600]${val}[/]`;});
+    const s=chart.series.push(am5xy.SmoothedXLineSeries.new(root,{xAxis:xA,yAxis:y,valueYField:f,categoryXField:'category',tension:.55,stroke:am5.color(c),fill:am5.color(c),tooltip:tt}));
+    s.strokes.template.setAll({strokeWidth:2.5,...(da?{strokeDasharray:da}:{})});
+    s.fills.template.setAll({visible:true});
+    s.fills.template.set('fillGradient',am5.LinearGradient.new(root,{rotation:90,stops:[{color:am5.color(c),opacity:fo},{color:am5.color(c),opacity:0,offset:1}]}));
+    s.bullets.push(mkDiamond(root,c));sa.push(s);
+  });
+  xA.data.setAll(DATA);sa.forEach((s,i)=>{s.data.setAll(DATA);s.appear(900+i*250,80);});
+  allS[1]=sa;chart.appear(800,80);
+})();
+
+;(function(){
+  const root=am5.Root.new('c3');if(root._logo)root._logo.dispose();
+  root.setThemes([am5themes_Animated.new(root)]);
+  const chart=root.container.children.push(am5xy.XYChart.new(root,{panX:false,panY:false,wheelX:'none',wheelY:'none',paddingBottom:4,paddingTop:26,paddingLeft:4,paddingRight:4}));
+  const cur=chart.set('cursor',am5xy.XYCursor.new(root,{behavior:'none'}));
+  cur.lineX.setAll({stroke:am5.color(0x7faa8c),strokeWidth:1,strokeOpacity:.18});cur.lineY.setAll({visible:false});
+  const xA=xAx(root,chart,(y,m)=>`[#8faa8f fontSize:10px]${y}[/] [#5c7a60 fontWeight:700]${m}[/]`,0,0xe8ede8);
+  const[yL,yRt]=yPair(root,chart,0x7faa8c,0xc47b6a,0xe8ede8);
+  const sa=[];
+  const tt1=mkTT(root,0xf9f6f0,0x2c3a2d,0x7faa8c);
+  tt1.label.adapters.add('text',(_,t)=>{const dc=t.dataItem?.dataContext;if(!dc)return _;return `[#8faa8f fontSize:10px]${dc.category}[/]\n[#7faa8c fontWeight:700]Giá trung bình[/]   [#2c3a2d fontWeight:600]${fP(dc.avg_price)} tr/m²[/]`;});
+  const s1=chart.series.push(am5xy.StepLineSeries.new(root,{xAxis:xA,yAxis:yL,valueYField:'avg_price',categoryXField:'category',stroke:am5.color(0x7faa8c),fill:am5.color(0x7faa8c),tooltip:tt1,noRisers:false}));
+  s1.strokes.template.setAll({strokeWidth:2.5});s1.fills.template.setAll({visible:true,fillOpacity:.06});
+  s1.bullets.push(()=>{const co=am5.Container.new(root,{});co.children.push(am5.Circle.new(root,{radius:5,fill:am5.color(0x7faa8c),strokeOpacity:0}));co.children.push(am5.Circle.new(root,{radius:2,fill:am5.color(0xf9f6f0),strokeOpacity:0}));const lb=am5.Label.new(root,{text:'·',fontSize:10.5,fontWeight:'700',fontFamily:'JetBrains Mono,monospace',fill:am5.color(0x7faa8c),centerX:am5.p50,centerY:am5.p100,dy:-13});lb.adapters.add('text',(_,t)=>{const v=t.dataItem?.get('valueY');return v==null?_:fP(v*T)});co.children.push(lb);return am5.Bullet.new(root,{sprite:co});});
+  sa.push(s1);
+  const tt2=mkTT(root,0xf9f6f0,0x2c3a2d,0xc47b6a);
+  tt2.label.adapters.add('text',(_,t)=>{const dc=t.dataItem?.dataContext;if(!dc)return _;return `[#8faa8f fontSize:10px]${dc.category}[/]\n[#c47b6a fontWeight:700]Số lượng bài đăng[/]   [#2c3a2d fontWeight:600]${dc.count_listing} bài[/]`;});
+  const s2=chart.series.push(am5xy.SmoothedXLineSeries.new(root,{xAxis:xA,yAxis:yRt,valueYField:'count_listing',categoryXField:'category',tension:.7,stroke:am5.color(0xc47b6a),fill:am5.color(0xc47b6a),tooltip:tt2}));
+  s2.strokes.template.setAll({strokeWidth:2,strokeDasharray:[7,4]});s2.fills.template.setAll({visible:false});
+  s2.bullets.push(()=>{const co=am5.Container.new(root,{});co.children.push(am5.Rectangle.new(root,{width:9,height:9,fill:am5.color(0xc47b6a),strokeOpacity:0,centerX:am5.p50,centerY:am5.p50,rotation:45}));const lb=am5.Label.new(root,{text:'·',fontSize:10.5,fontWeight:'700',fontFamily:'JetBrains Mono,monospace',fill:am5.color(0xc47b6a),centerX:am5.p50,centerY:am5.p100,dy:-13});lb.adapters.add('text',(_,t)=>{const v=t.dataItem?.get('valueY');return v==null?_:String(v)});co.children.push(lb);return am5.Bullet.new(root,{sprite:co});});
+  sa.push(s2);
+  xA.data.setAll(DATA);sa.forEach((s,i)=>{s.data.setAll(DATA);s.appear(900+i*200,60);});
+  allS[2]=sa;chart.appear(800,100);
+})();
+
+;(function(){
+  const root=am5.Root.new('c4');if(root._logo)root._logo.dispose();
+  root.setThemes([am5themes_Animated.new(root)]);
+  const chart=root.container.children.push(am5xy.XYChart.new(root,{panX:false,panY:false,wheelX:'none',wheelY:'none',paddingBottom:0,paddingTop:20,paddingLeft:4,paddingRight:4}));
+  const cur=chart.set('cursor',am5xy.XYCursor.new(root,{behavior:'none'}));
+  cur.lineX.setAll({stroke:am5.color(0x7aacbf),strokeWidth:1,strokeOpacity:.15,strokeDasharray:[2,5]});cur.lineY.setAll({visible:false});
+  const xR2=am5xy.AxisRendererX.new(root,{minGridDistance:60});xR2.grid.template.setAll({strokeOpacity:0});xR2.labels.template.setAll({visible:false});
+  const xA=chart.xAxes.push(am5xy.CategoryAxis.new(root,{categoryField:'category',renderer:xR2}));
+  const yR1=am5xy.AxisRendererY.new(root,{});yR1.grid.template.setAll({strokeOpacity:0});yR1.labels.template.setAll({fontSize:10,fill:am5.color(0x7aacbf),paddingRight:4,fontFamily:'JetBrains Mono,monospace',fontWeight:'500'});yR1.labels.template.adapters.add('text',(_,t)=>{const v=t.dataItem?.get('value');return v==null?_:fP(v)});
+  const yL=chart.yAxes.push(am5xy.ValueAxis.new(root,{renderer:yR1,min:0,extraMax:.32}));
+  const yR2b=am5xy.AxisRendererY.new(root,{opposite:true});yR2b.grid.template.setAll({strokeOpacity:0});yR2b.labels.template.setAll({fontSize:10,fill:am5.color(0xd4a26a),paddingLeft:4,fontFamily:'JetBrains Mono,monospace',fontWeight:'500'});
+  const yRt=chart.yAxes.push(am5xy.ValueAxis.new(root,{renderer:yR2b,min:0,extraMax:.5}));
+  const sa=[];
+  [{c:0x7aacbf,ch:'#7aacbf',f:'avg_price',da:null,y:yL,lbl:'Giá trung bình',pos:'below'},{c:0xd4a26a,ch:'#d4a26a',f:'count_listing',da:[6,4],y:yRt,lbl:'Số lượng bài đăng',pos:'above'}].forEach(({c,ch,f,da,y,lbl,pos})=>{
+    const tt=mkTT(root,0x0d1b2a,0xd0dde8,c);
+    tt.label.adapters.add('text',(_,t)=>{const dc=t.dataItem?.dataContext;if(!dc)return _;const val=f==='avg_price'?`${fP(dc[f])} tr/m²`:String(dc[f]);return `[#4a6580 fontSize:10px]${dc.category}[/]\n[${ch} fontWeight:700]${lbl}[/]   [#c0d0de fontWeight:600]${val}[/]`;});
+    const s=chart.series.push(am5xy.SmoothedXLineSeries.new(root,{xAxis:xA,yAxis:y,valueYField:f,categoryXField:'category',tension:.75,stroke:am5.color(c),fill:am5.color(c),tooltip:tt}));
+    s.strokes.template.setAll({strokeWidth:1.5,...(da?{strokeDasharray:da}:{})});s.fills.template.setAll({visible:false});
+    s.bullets.push(()=>{const co=am5.Container.new(root,{});co.children.push(am5.Circle.new(root,{radius:8,fill:am5.color(c),fillOpacity:.1,strokeOpacity:0}));co.children.push(am5.Circle.new(root,{radius:4,fill:am5.color(0x0d1b2a),stroke:am5.color(c),strokeWidth:1.5}));const lb=am5.Label.new(root,{text:'·',fontSize:10,fontWeight:'500',fontFamily:'JetBrains Mono,monospace',fill:am5.color(c),centerX:am5.p50,centerY:pos==='below'?am5.p0:am5.p100,dy:pos==='below'?13:-13});lb.adapters.add('text',(_,t)=>{const v=t.dataItem?.get('valueY');return v==null?_:(f==='avg_price'?fP(v*T):String(v))});co.children.push(lb);return am5.Bullet.new(root,{sprite:co});});
+    sa.push(s);
+  });
+  xA.data.setAll(DATA);sa.forEach((s,i)=>{s.data.setAll(DATA);s.appear(1000+i*250,70);});
+  allS[3]=sa;chart.appear(800,100);
+})();
+
+;(function(){
+  const root=am5.Root.new('c5');if(root._logo)root._logo.dispose();
+  root.setThemes([am5themes_Animated.new(root)]);
+  const chart=root.container.children.push(am5xy.XYChart.new(root,{panX:false,panY:false,wheelX:'none',wheelY:'none',paddingBottom:0,paddingTop:8,paddingLeft:4,paddingRight:4}));
+  const cur=chart.set('cursor',am5xy.XYCursor.new(root,{behavior:'none'}));
+  cur.lineX.setAll({stroke:am5.color(0x8b5e3c),strokeWidth:1,strokeOpacity:.12,strokeDasharray:[3,4]});
+  cur.lineY.setAll({stroke:am5.color(0x8b5e3c),strokeWidth:1,strokeOpacity:.06,strokeDasharray:[3,4],visible:true});
+  const xA=xAx(root,chart,(y,m)=>`${m}/${y}`,45,0xddd0b8,[4,4]);
+  const[yL,yRt]=yPair(root,chart,0x8b5e3c,0x7a9e6a,0xddd0b8,[4,4]);
+  const tt1=mkTT(root,0xfaf5eb,0x2c2416,0x8b5e3c);
+  tt1.label.adapters.add('text',(_,t)=>{const dc=t.dataItem?.dataContext;if(!dc)return _;return `[#a08060 fontSize:10px]${dc.category}[/]\n[#8b5e3c fontWeight:700]Giá trung bình[/]   [#2c2416 fontWeight:600]${fP(dc.avg_price)} tr/m²[/]`;});
+  const s1=chart.series.push(am5xy.StepLineSeries.new(root,{xAxis:xA,yAxis:yL,valueYField:'avg_price',categoryXField:'category',stroke:am5.color(0x8b5e3c),fill:am5.color(0x8b5e3c),tooltip:tt1,noRisers:false}));
+  s1.strokes.template.setAll({strokeWidth:2.5});s1.fills.template.setAll({visible:true,fillOpacity:.06});
+  s1.bullets.push(()=>{const co=am5.Container.new(root,{});co.children.push(am5.Circle.new(root,{radius:5,fill:am5.color(0x8b5e3c),strokeOpacity:0}));co.children.push(am5.Circle.new(root,{radius:2,fill:am5.color(0xfaf5eb),strokeOpacity:0}));return am5.Bullet.new(root,{sprite:co});});
+  const tt2=mkTT(root,0xfaf5eb,0x2c2416,0x7a9e6a);
+  tt2.label.adapters.add('text',(_,t)=>{const dc=t.dataItem?.dataContext;if(!dc)return _;return `[#a08060 fontSize:10px]${dc.category}[/]\n[#7a9e6a fontWeight:700]Số lượng bài đăng[/]   [#2c2416 fontWeight:600]${dc.count_listing} bài[/]`;});
+  const s2=chart.series.push(am5xy.SmoothedXLineSeries.new(root,{xAxis:xA,yAxis:yRt,valueYField:'count_listing',categoryXField:'category',tension:.65,stroke:am5.color(0x7a9e6a),fill:am5.color(0x7a9e6a),tooltip:tt2}));
+  s2.strokes.template.setAll({strokeWidth:2,strokeDasharray:[8,4]});s2.fills.template.setAll({visible:false});
+  s2.bullets.push(()=>{const co=am5.Container.new(root,{});co.children.push(am5.Rectangle.new(root,{width:9,height:9,fill:am5.color(0x7a9e6a),strokeOpacity:0,centerX:am5.p50,centerY:am5.p50,rotation:45}));return am5.Bullet.new(root,{sprite:co});});
+  xA.data.setAll(DATA);[s1,s2].forEach((s,i)=>{s.data.setAll(DATA);s.appear(900+i*200,60);});
+  allS[4]=[s1,s2];chart.appear(800,100);
+})();
+</script>
+</body>
+</html>
